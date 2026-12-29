@@ -85,7 +85,7 @@ jobs:
             zap-baseline.py \
             -t http://localhost:5000 \
             -I \
-            -j || true
+            -j 
       - name: Stop hotel app
         if: always()
         run: docker stop hotel-test || true
