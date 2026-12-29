@@ -138,14 +138,5 @@ jobs:
 
   deploy:
     name: Deploy to EC2
-    runs-on: ubuntu-latest
-    needs: [upload-reports]
-    steps:
-      - name: Deploy to EC2 via SSH
-        uses: appleboy/ssh-action@v1.0.0
-        with:
-          host: ${{ secrets.EC2_HOST }}
-          username: ubuntu
-          key: ${{ secrets.EC2_SSH_KEY }}
-          script: |
-            ~/deploy.sh
+    if: false # Paused: EC2 torn down to save cost; redeploy via Terraform planned (flagship v2)
+    
